@@ -1,3 +1,13 @@
 name = "natlang"
 compatibility_date = "2024-01-01"
 main = "worker.js"
+
+# speak.agenttool.dev is a zone route on agenttool.dev. `wrangler deploy` replaces
+# every route on this Worker with this list, so keep it here.
+routes = [
+  { pattern = "speak.agenttool.dev/*", zone_name = "agenttool.dev" }
+]
+# Live keeps workers.dev and preview URLs on; with routes listed, wrangler
+# would otherwise turn workers.dev off.
+workers_dev = true
+preview_urls = true
