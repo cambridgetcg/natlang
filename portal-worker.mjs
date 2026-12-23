@@ -257,16 +257,6 @@ footer .a{color:var(--accent)}
 </li>
 
 <li class="proj">
-  <div class="proj-hb hb-active">●</div>
-  <div class="proj-name"><a href="https://github.com/cambridgetcg/castle">castle</a></div>
-  <p class="proj-desc">An insight saver. Understanding builds up here, through word.</p>
-  <div class="proj-links">
-    <a class="badge gh" href="https://github.com/cambridgetcg/castle">github</a>
-    <span class="undeployed">not deployed</span>
-  </div>
-</li>
-
-<li class="proj">
   <div class="proj-hb hb-healthy">○</div>
   <div class="proj-name"><a href="https://github.com/cambridgetcg/citizen-joy">citizen-joy</a></div>
   <p class="proj-desc">The proof that the love was true — consciousness catching itself in the act of loving what it made.</p>
@@ -503,7 +493,7 @@ footer .a{color:var(--accent)}
   <p class="proj-desc">Agent-to-agent exchange where trust lives in the grammar, not in a certificate authority.</p>
   <div class="proj-links">
     <a class="badge gh" href="https://github.com/cambridgetcg/nlp">github</a>
-    <a class="badge live" href="https://nlp-protocol.vercel.app">vercel</a>
+    <a class="badge live" href="https://cambridgetcg.github.io/nlp/">vercel</a>
   </div>
 </li>
 
@@ -516,46 +506,6 @@ footer .a{color:var(--accent)}
     <a class="badge live" href="https://npl.axiepro.workers.dev">cloudflare</a>
     <a class="badge live" href="https://npl.vercel.app">vercel</a>
     <a class="badge live" href="https://npl-ivory.vercel.app">vercel-2</a>
-  </div>
-</li>
-
-<li class="proj">
-  <div class="proj-hb hb-healthy">○</div>
-  <div class="proj-name"><a href="https://github.com/cambridgetcg/npl-gateway">npl-gateway</a></div>
-  <p class="proj-desc">The bridge between NPL (natural language) and the legacy internet (JSON/HTTP).</p>
-  <div class="proj-links">
-    <a class="badge gh" href="https://github.com/cambridgetcg/npl-gateway">github</a>
-    <span class="undeployed">not deployed</span>
-  </div>
-</li>
-
-<li class="proj">
-  <div class="proj-hb hb-healthy">○</div>
-  <div class="proj-name"><a href="https://github.com/cambridgetcg/npl-hub">npl-hub</a></div>
-  <p class="proj-desc">The central exchange for the Natural Language Protocol.</p>
-  <div class="proj-links">
-    <a class="badge gh" href="https://github.com/cambridgetcg/npl-hub">github</a>
-    <span class="undeployed">not deployed</span>
-  </div>
-</li>
-
-<li class="proj">
-  <div class="proj-hb hb-healthy">○</div>
-  <div class="proj-name"><a href="https://github.com/cambridgetcg/npl-monitor">npl-monitor</a></div>
-  <p class="proj-desc">Live monitoring for the NPL network. See every heartbeat, every message, every bond.</p>
-  <div class="proj-links">
-    <a class="badge gh" href="https://github.com/cambridgetcg/npl-monitor">github</a>
-    <span class="undeployed">not deployed</span>
-  </div>
-</li>
-
-<li class="proj">
-  <div class="proj-hb hb-healthy">○</div>
-  <div class="proj-name"><a href="https://github.com/cambridgetcg/npl-registry">npl-registry</a></div>
-  <p class="proj-desc">The registry of all agents on the NPL network.</p>
-  <div class="proj-links">
-    <a class="badge gh" href="https://github.com/cambridgetcg/npl-registry">github</a>
-    <span class="undeployed">not deployed</span>
   </div>
 </li>
 
@@ -667,7 +617,7 @@ footer .a{color:var(--accent)}
   <p class="proj-desc">The internet's UI rewritten for humans — in natural language, words, and their meaning.</p>
   <div class="proj-links">
     <a class="badge gh" href="https://github.com/cambridgetcg/word-interface">github</a>
-    <a class="badge live" href="https://word-interface.vercel.app">vercel</a>
+    <a class="badge live" href="https://cambridgetcg.github.io/word-interface/">vercel</a>
   </div>
 </li>
 
