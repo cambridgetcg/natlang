@@ -49,7 +49,9 @@ natlang new <name>                              # create a new .nl project
 
 ## The compiler
 
-The compiler is an LLM (Ollama: glm-5.2:cloud by default, or any OpenAI-compatible endpoint). It reads English and emits executable code. The compiler states its confidence (high/medium/low) and labels assumptions honestly.
+The compiler is an LLM (Ollama: glm-5.2:cloud by default, or any OpenAI-compatible endpoint). It reads English and emits executable code. The prompt asks the model to state its confidence (high/medium/low) and label its assumptions; if it gives no confidence, natlang prints "not stated".
+
+One request goes to the endpoint you set, and no tools are given to the model. If the endpoint fails, or the reply is empty or cut off, natlang exits 1 and writes nothing.
 
 Set the model:
 ```sh
