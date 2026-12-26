@@ -75,6 +75,8 @@ for (const [name, status, body] of [
   ["a reply with only fences", 200, reply("```js\n```")],
   ["a reply without choices", 200, {}],
   ["a reply that was cut off", 200, reply("console.log('hel", "length")],
+  ["a reply stopped by a filter", 200, reply("console.log('hel", "content_filter")],
+  ["a reply with a confidence and no program", 200, reply("// Confidence: low")],
 ]) {
   test(`${name} fails and writes nothing`, async () => {
     const run = await compileAgainst(status, body);
