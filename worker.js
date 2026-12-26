@@ -64,9 +64,10 @@ export default {
   async fetch(request) {
     const url = new URL(request.url);
     if (url.pathname === '/api/compile' && request.method === 'POST') {
-      return new Response(JSON.stringify({ 
-        error: "Use the local compiler: natlang compile file.nl --target js" 
-      }), { headers: { 'Content-Type': 'application/json' } });
+      // Nothing was compiled, so the status says so too.
+      return new Response(JSON.stringify({
+        error: "Use the local compiler: natlang compile file.nl --target js"
+      }), { status: 501, headers: { 'Content-Type': 'application/json' } });
     }
     return new Response(HTML, {
       headers: { 'Content-Type': 'text/html; charset=utf-8' }
