@@ -128,12 +128,13 @@ Emit ${targetInfo.name} code:`;
 
     const data = await response.json();
     const choice = data.choices?.[0];
-    if (choice?.finish_reason === "length") {
+    if (["length", "content_filter"].includes(choice?.finish_reason)) {
       throw new Error(`the reply from ${model} was cut off before the program ended`);
     }
     let output = choice?.message?.content || "";
     output = output.replace(/^```[\w]*\n?/gm, "").replace(/```$/gm, "").trim();
-    if (!output) throw new Error(`${model} returned no code`);
+    const code = output.replace(/^\s*(\/\/|#|<!--).*$/gm, "").trim(); // a lone confidence comment is not a program
+    if (!code) throw new Error(`${model} returned no code${data.error?.message ? `: ${data.error.message}` : ""}`);
 
     const timestamp = new Date().toISOString();
     const confidenceMatch = output.match(/Confidence:\s*(\w+)/i);
