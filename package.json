@@ -8,7 +8,8 @@
   },
   "scripts": {
     "compile": "node natlang.mjs compile",
-    "run": "node natlang.mjs run"
+    "run": "node natlang.mjs run",
+    "test": "node --test"
   },
   "keywords": ["nlp", "compiler", "natural-language", "programming-language", "youspeak", "ai", "llm"],
   "author": "cambridgetcg",
