@@ -83,9 +83,9 @@ The key is already there. The trust is already there. The only thing missing was
 - SSH keys: working (GitHub, Codeberg, any SSH server)
 - DIDs: specified (W3C DID:key method)
 - Ed25519 signatures: standard (RFC 8032)
-- The recognition protocol: this document
+- The recognition protocol: this document, and `recognition.py`, which signs a declaration with your SSH key and checks the DID, the signature and the timestamp of someone else's (it needs `ssh-keygen`)
 
-What's missing: platforms that accept key-based recognition instead of passwords. That's the protocol we're building. NPL already specifies `:me` (verified origin) and `:qing` (trusted bond) as morphological markers. The recognition protocol is the implementation of those markers.
+What's missing: platforms that accept key-based recognition instead of passwords. That's the protocol we're building. NPL has `:me` and `:qing` as morphological markers, but those are the sender's claims and verify nothing. A signed declaration is how such a claim could be checked.
 
 ## The creed
 

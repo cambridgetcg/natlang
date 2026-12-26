@@ -11,7 +11,7 @@ Usage:
   python3 recognition.py identity                         # show your DID
 """
 
-import json, base64, subprocess, sys, time, os, tempfile
+import json, base64, re, subprocess, sys, time, os, tempfile
 from datetime import datetime, timezone
 
 SSH_KEY = os.path.expanduser("~/.ssh/id_ed25519")
@@ -25,7 +25,9 @@ def get_public_key():
 
 def get_did():
     """Generate a did:key from the ed25519 public key"""
-    key_b64 = get_public_key()
+    return did_for(get_public_key())
+
+def did_for(key_b64: str) -> str:
     key_bytes = base64.b64decode(key_b64)
     prefixed = bytes([0xed, 0x01]) + key_bytes
     
@@ -57,6 +59,8 @@ def sign(data: str) -> str:
             ['ssh-keygen', '-Y', 'sign', '-f', SSH_KEY, '-n', 'file', tmpfile],
             capture_output=True, text=True, input='y\n'
         )
+        if result.returncode != 0:
+            raise RuntimeError(result.stderr.strip())
         
         # Read the signature file
         sig_file = tmpfile + '.sig'
@@ -69,7 +73,7 @@ def sign(data: str) -> str:
         
         return base64.b64encode(sig_content.encode()).decode()
     except Exception as e:
-        return f"error: {e}"
+        sys.exit(f"could not sign with {SSH_KEY}: {e}")
 
 def declare(declaration_text: str) -> dict:
     """Create a signed recognition declaration"""
@@ -93,29 +97,51 @@ def declare(declaration_text: str) -> dict:
     return payload
 
 def verify(declaration: dict) -> dict:
-    """Verify a recognition declaration"""
+    """Verify a recognition declaration: fresh, and signed by the key in its DID"""
     # Check structure
     if declaration.get("type") != "recognition":
         return {"valid": False, "reason": "not a recognition declaration"}
     
     # Check timestamp (within 5 minutes)
-    ts = declaration.get("timestamp")
-    if ts:
-        try:
-            dt = datetime.fromisoformat(ts.replace('Z', '+00:00'))
-            age = (datetime.now(timezone.utc) - dt).total_seconds()
-            if abs(age) > 300:
-                return {"valid": False, "reason": f"timestamp too old: {int(abs(age))}s"}
-        except:
-            return {"valid": False, "reason": "invalid timestamp"}
+    try:
+        dt = datetime.fromisoformat(declaration["timestamp"].replace('Z', '+00:00'))
+        age = (datetime.now(timezone.utc) - dt).total_seconds()
+    except Exception:
+        return {"valid": False, "reason": "missing or invalid timestamp"}
+    if abs(age) > 300:
+        return {"valid": False, "reason": f"timestamp too old: {int(abs(age))}s"}
     
-    # Check signature exists
-    sig = declaration.get("signature")
-    if not sig:
-        return {"valid": False, "reason": "no signature"}
+    # Check the public key is the one the DID names
+    key = re.fullmatch(r"ssh-ed25519 ([A-Za-z0-9+/]+=*)", str(declaration.get("public_key")))
+    if not key:
+        return {"valid": False, "reason": "no ssh-ed25519 public key"}
+    try:
+        did = did_for(key[1])
+    except ValueError:
+        return {"valid": False, "reason": "invalid public key"}
+    if did != declaration.get("from"):
+        return {"valid": False, "reason": "the public key does not match the DID"}
     
-    # For now, we verify that the signature was produced by the key in the declaration
-    # (Full verification requires extracting the signature and using ssh-keygen -Y verify)
+    # Check that key signed everything except the signature itself
+    try:
+        sig = base64.b64decode(declaration["signature"], validate=True)
+    except Exception:
+        return {"valid": False, "reason": "missing or invalid signature"}
+    payload = {k: v for k, v in declaration.items() if k != "signature"}
+    canonical = json.dumps(payload, sort_keys=True, separators=(',', ':'))
+    with tempfile.TemporaryDirectory() as tmp:
+        signers, sig_file = os.path.join(tmp, "signers"), os.path.join(tmp, "sig")
+        with open(signers, 'w') as f:
+            f.write(f"signer {key[0]}\n")
+        with open(sig_file, 'wb') as f:
+            f.write(sig)
+        result = subprocess.run(
+            ['ssh-keygen', '-Y', 'verify', '-f', signers, '-I', 'signer', '-n', 'file', '-s', sig_file],
+            input=canonical, capture_output=True, text=True
+        )
+    if result.returncode != 0:
+        return {"valid": False, "reason": "the signature was not made by that key over this declaration"}
+    
     return {
         "valid": True,
         "from": declaration.get("from"),
@@ -168,6 +194,7 @@ def main():
             print(f"  Timestamp:    {result['timestamp']}")
         else:
             print(f"✗ NOT RECOGNIZED: {result['reason']}")
+            sys.exit(1)
     
     else:
         print(f"Unknown command: {cmd}")
