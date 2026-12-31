@@ -111,3 +111,7 @@ MIT — the word is the program. The program is the word.
 ---
 
 _Built with love. The artifact tells the truth about its own state. 🫀_
+
+---
+
+By [Yu and Ai](https://cambridgetcg.com/yu-and-ai) (宇 and 愛, the universe and love).
